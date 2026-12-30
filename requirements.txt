@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.6
+matplotlib>=3.10
+jupyter
+
+# Only needed with USE_BIGQUERY = True (preinstalled in Colab):
+# google-cloud-bigquery
+# db-dtypes
+# pandas-gbq
