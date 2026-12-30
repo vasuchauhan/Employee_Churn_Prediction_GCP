@@ -1,6 +1,6 @@
 # Employee Churn Prediction Using Google Cloud
 
-Predicts which employees are likely to leave, using scikit-learn for the model, BigQuery for storage and Looker Studio for the dashboard.
+Predicts which employees are likely to leave, using scikit-learn for the model, BigQuery for storage and Looker Studio (now called Data Studio) for the dashboard.
 
 ## Results
 
@@ -33,7 +33,7 @@ The notebook now removes repeated and incomplete rows before splitting.
 - **The pilot predictions are a demonstration only.** 48 of the 100 pilot employees have values outside the range the model was trained on, and salaries and accident rates differ sharply from the training data. Nothing can be validated until real outcomes exist.
 - **The table is a snapshot with no dates.** The test shows how well the model separates leavers from stayers in the same snapshot, not how far ahead it can predict.
 - **The data looks artificially clean.** Expect lower scores on real HR records.
-- **The dashboard and its screenshot show the earlier model's output.** They have not been refreshed. Its text also says that longer tenure and more projects make people more likely to stay, and that work accidents have little effect. The data does not support that: churn peaks at year 5 and at 7 projects, and is 6% among employees with an accident against 19% for the rest.
+- **The dashboard does not update itself.** It reads Google Sheets copies of the pilot predictions and feature importances, which have to be updated after a new run.
 
 ## Running it
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt
 jupyter notebook employee_churn_analysis.ipynb
 ```
 
-It reads the CSVs in this repository by default. With `USE_BIGQUERY = True` (Colab only) it reads from BigQuery and **replaces** the `pilot_predictions` and `feature_table` tables behind the dashboard.
+It reads the CSVs in this repository by default. With `USE_BIGQUERY = True` (Colab only) it reads from BigQuery and **replaces** the `pilot_predictions` and `feature_table` tables there. This needs access to the project, with billing enabled.
 
 The first version used PyCaret. It was replaced with scikit-learn because PyCaret 3.3.2 does not run on Python 3.12 or later, which current Colab runtimes use.
 
@@ -55,6 +55,6 @@ The first version used PyCaret. It was replaced with scikit-learn because PyCare
 | `employee_churn_analysis.ipynb` | Cleaning, model comparison, evaluation and pilot scoring |
 | `tbl_hr_data.csv` | 15,004 employee rows with outcomes |
 | `tbl_new_employees.csv` | 100 pilot employees, no known outcomes |
-| `dashboard_screenshot.png` | Looker Studio dashboard (earlier model) |
+| `dashboard_screenshot.png` | Looker Studio dashboard showing the pilot predictions |
 
 [Looker Studio dashboard](https://lookerstudio.google.com/reporting/f2562a68-16b7-46e7-8111-bf82b7554b59)
